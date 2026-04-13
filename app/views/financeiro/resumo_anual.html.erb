@@ -1,0 +1,52 @@
+<div class="container py-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Resumo Anual</h3>
+  </div>
+
+  <div class="card shadow-sm mb-3">
+    <div class="card-body">
+      <%= form_with url: financeiro_resumo_anual_path, method: :get, local: true, class: "row g-2" do %>
+        <div class="col-12">
+          <label for="ano" class="form-label">Ano</label>
+          <select name="ano" id="ano" class="form-select">
+            <% (2026..(Date.current.year + 1)).each do |ano| %>
+              <option value="<%= ano %>" <%= "selected" if ano == @ano_atual %>>
+                <%= ano %>
+              </option>
+            <% end %>
+          </select>
+        </div>
+
+        <div class="col-12 d-grid">
+          <button type="submit" class="btn btn-dark">Filtrar</button>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h5 class="mb-3">Meses do ano</h5>
+
+      <% meses = [
+        nil, "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+        "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+      ] %>
+
+      <div class="list-group list-group-flush">
+        <% 1.upto(12) do |mes| %>
+          <% valor = @resumo_anual[mes] || @resumo_anual[mes.to_f] || @resumo_anual[mes.to_s] || 0 %>
+
+          <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+            <span><%= meses[mes] %></span>
+            <strong><%= number_to_currency(valor) %></strong>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-3 text-center">
+    <%= link_to "← Voltar", financeiro_entrada_path, class: "btn btn-sm btn-outline-secondary" %>
+  </div>
+</div>

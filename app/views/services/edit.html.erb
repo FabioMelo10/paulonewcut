@@ -1,0 +1,11 @@
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body">
+    <h1 class="h3 mb-4">Editar Serviço</h1>
+
+    <%= render "form", service: @service %>
+
+    <div class="mt-3">
+      <%= link_to "Voltar", service_path(@service), class: "btn btn-link text-decoration-none p-0" %>
+    </div>
+  </div>
+</div>

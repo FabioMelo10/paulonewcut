@@ -1,0 +1,32 @@
+<div class="card border-0 shadow-sm rounded-4">
+  <div class="card-body">
+    <h1 class="h3 mb-4"><%= @service.name %></h1>
+
+    <div class="mb-3">
+      <div class="text-muted small">Valor base</div>
+      <div class="fw-semibold">
+        <%= @service.price.present? ? number_to_currency(@service.price) : "Não informado" %>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <div class="text-muted small">Tempo</div>
+      <div class="fw-semibold">
+        <%= @service.duration_minutes.present? ? "#{@service.duration_minutes} minutos" : "Não informado" %>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <div class="text-muted small">Status</div>
+      <div class="fw-semibold"><%= @service.active? ? "Ativo" : "Inativo" %></div>
+    </div>
+
+    <div class="d-grid gap-2">
+      <%= link_to "Editar", edit_service_path(@service), class: "btn btn-outline-primary rounded-3" %>
+      <%= link_to "Voltar para serviços", services_path, class: "btn btn-light rounded-3" %>
+      <%= link_to "Excluir serviço", service_path(@service),
+          data: { turbo_method: :delete, turbo_confirm: "Tem certeza que deseja excluir este serviço?" },
+          class: "btn btn-outline-danger rounded-3" %>
+    </div>
+  </div>
+</div>

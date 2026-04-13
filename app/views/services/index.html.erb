@@ -1,0 +1,105 @@
+<h1 class="h3 mb-3">Serviços</h1>
+
+<div class="card border-0 shadow-sm rounded-4 mb-3">
+  <div class="card-body">
+    <label for="service-search" class="form-label fw-semibold">Procurar serviço</label>
+    <input
+      type="text"
+      id="service-search"
+      class="form-control form-control-lg rounded-3"
+      placeholder="Digite o nome do serviço"
+      autocomplete="off"
+    >
+  </div>
+</div>
+
+<div id="services-list">
+  <% if @services.any? %>
+    <% @services.each do |service| %>
+      <div
+        class="service-item"
+        data-name="<%= service.name %>"
+      >
+        <%= link_to service_path(service), class: "text-decoration-none text-dark" do %>
+          <div class="card border-0 shadow-sm rounded-4 mb-3">
+            <div class="card-body">
+              <div class="fw-bold fs-5"><%= service.name %></div>
+
+              <div class="text-muted">
+                <% details = [] %>
+
+                <% if service.price.present? %>
+                  <% details << number_to_currency(service.price, unit: "R$ ", separator: ",", delimiter: ".") %>
+                <% end %>
+
+                <% if service.duration_minutes.present? %>
+                  <% details << "#{service.duration_minutes} min" %>
+                <% end %>
+
+                <%= details.any? ? details.join(" • ") : "Sem valor e sem duração definidos" %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="card border-0 shadow-sm rounded-4" id="empty-services-message">
+      <div class="card-body text-center py-4">
+        <p class="text-muted mb-0">Nenhum serviço cadastrado ainda.</p>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 d-none" id="no-services-message">
+  <div class="card-body text-center py-4">
+    <p class="text-muted mb-0">Nenhum serviço encontrado.</p>
+  </div>
+</div>
+
+<div class="text-center mb-3">
+  <%= link_to "Cadastrar novo serviço", new_service_path, class: "btn btn-sm btn-primary rounded-3" %>
+</div>
+<script>
+  document.addEventListener("turbo:load", function () {
+    const searchInput = document.getElementById("service-search");
+    const serviceItems = document.querySelectorAll(".service-item");
+    const noResultsMessage = document.getElementById("no-services-message");
+
+    if (!searchInput) return;
+
+    function normalizeText(text) {
+      return (text || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    searchInput.addEventListener("input", function () {
+      const query = normalizeText(searchInput.value);
+      let visibleCount = 0;
+
+      serviceItems.forEach((item) => {
+        const originalName = item.dataset.name;
+        const normalizedName = normalizeText(originalName);
+
+        if (normalizedName.includes(query)) {
+          item.classList.remove("d-none");
+          visibleCount += 1;
+        } else {
+          item.classList.add("d-none");
+        }
+      });
+
+      if (noResultsMessage) {
+        if (visibleCount === 0 && serviceItems.length > 0) {
+          noResultsMessage.classList.remove("d-none");
+        } else {
+          noResultsMessage.classList.add("d-none");
+        }
+      }
+    });
+  });
+</script>

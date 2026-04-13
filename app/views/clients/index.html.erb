@@ -1,0 +1,99 @@
+<h1 class="text-center h3 mb-3">Clientes</h1>
+
+<div class="card border-0 shadow-sm rounded-4 mb-3">
+  <div class="card-body">
+    <label for="client-search" class="form-label fw-semibold d-block text-center mb-2">
+      Procurar cliente
+    </label>
+
+    <div class="d-flex align-items-center gap-2">
+      <input
+        type="text"
+        id="client-search"
+        class="form-control rounded-3"
+        placeholder="Digite o nome do cliente"
+        autocomplete="off"
+      >
+
+      <%= link_to new_client_path, class: "btn btn-primary rounded-3 px-3 d-flex align-items-center justify-content-center", style: "height: 46px; min-width: 46px;" do %>
+        +
+      <% end %>
+    </div>
+  </div>
+</div>
+
+
+<div id="clients-list">
+  <% if @clients.any? %>
+    <% @clients.each do |client| %>
+      <div
+        class="client-item"
+        data-name="<%= client.name %>"
+      >
+        <%= link_to client_path(client), class: "text-decoration-none text-dark" do %>
+          <div class="card border-0 shadow-sm rounded-4 mb-3">
+            <div class="card-body">
+              <div class="fw-bold fs-5"><%= client.name %></div>
+              <div class="text-muted"><%= client.phone.presence || "Sem telefone" %></div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="card border-0 shadow-sm rounded-4" id="empty-clients-message">
+      <div class="card-body text-center py-4">
+        <p class="text-muted mb-0">Nenhum cliente cadastrado ainda.</p>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 d-none" id="no-results-message">
+  <div class="card-body text-center py-4">
+    <p class="text-muted mb-0">Nenhum cliente encontrado.</p>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("turbo:load", function () {
+    const searchInput = document.getElementById("client-search");
+    const clientItems = document.querySelectorAll(".client-item");
+    const noResultsMessage = document.getElementById("no-results-message");
+
+    if (!searchInput) return;
+
+    function normalizeText(text) {
+      return (text || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    searchInput.addEventListener("input", function () {
+      const query = normalizeText(searchInput.value);
+      let visibleCount = 0;
+
+      clientItems.forEach((item) => {
+        const originalName = item.dataset.name;
+        const normalizedName = normalizeText(originalName);
+
+        if (normalizedName.includes(query)) {
+          item.classList.remove("d-none");
+          visibleCount += 1;
+        } else {
+          item.classList.add("d-none");
+        }
+      });
+
+      if (noResultsMessage) {
+        if (visibleCount === 0 && clientItems.length > 0) {
+          noResultsMessage.classList.remove("d-none");
+        } else {
+          noResultsMessage.classList.add("d-none");
+        }
+      }
+    });
+  });
+</script>

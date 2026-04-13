@@ -1,0 +1,37 @@
+<%= form_with model: service do |form| %>
+  <% if service.errors.any? %>
+    <div class="alert alert-danger rounded-3">
+      <strong>Verifique os campos abaixo:</strong>
+      <ul class="mb-0 mt-2">
+        <% service.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :name, "Nome do serviço", class: "form-label fw-semibold" %>
+    <%= form.text_field :name, class: "form-control form-control-lg rounded-3" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :price, "Valor base (opcional)", class: "form-label fw-semibold" %>
+    <%= form.number_field :price, step: 0.01, class: "form-control form-control-lg rounded-3" %>
+    <div class="form-text">Esse valor pode ser alterado depois no agendamento do cliente.</div>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :duration_minutes, "Tempo em minutos (opcional)", class: "form-label fw-semibold" %>
+    <%= form.number_field :duration_minutes, class: "form-control form-control-lg rounded-3" %>
+  </div>
+
+  <div class="form-check form-switch mb-4">
+    <%= form.check_box :active, class: "form-check-input" %>
+    <%= form.label :active, "Serviço ativo", class: "form-check-label" %>
+  </div>
+
+  <div class="d-grid">
+    <%= form.submit "Salvar Serviço", class: "btn btn-primary btn-lg rounded-3" %>
+  </div>
+<% end %>

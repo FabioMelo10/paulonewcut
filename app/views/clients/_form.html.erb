@@ -1,0 +1,36 @@
+<%= form_with model: client do |form| %>
+  <% if client.errors.any? %>
+    <div class="alert alert-danger rounded-3">
+      <strong>Verifique os campos abaixo:</strong>
+      <ul class="mb-0 mt-2">
+        <% client.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :name, "Nome", class: "form-label fw-semibold" %>
+    <%= form.text_field :name, class: "form-control form-control-lg rounded-3" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :phone, "Telefone", class: "form-label fw-semibold" %>
+    <%= form.telephone_field :phone, class: "form-control form-control-lg rounded-3" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :birthday, "Aniversário", class: "form-label fw-semibold" %>
+    <%= form.date_field :birthday, class: "form-control form-control-lg rounded-3" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :notes, "Observações", class: "form-label fw-semibold" %>
+    <%= form.text_area :notes, class: "form-control rounded-3", rows: 4 %>
+  </div>
+
+  <div class="d-grid">
+    <%= form.submit "Salvar Cliente", class: "btn btn-primary btn-lg rounded-3" %>
+  </div>
+<% end %>

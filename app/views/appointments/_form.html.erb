@@ -1,0 +1,81 @@
+<%= form_with model: appointment do |form| %>
+  <% if appointment.errors.any? %>
+    <div class="alert alert-danger rounded-3">
+      <strong>Verifique os campos abaixo:</strong>
+      <ul class="mb-0 mt-2">
+        <% appointment.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :client_id, "Cliente", class: "form-label fw-semibold" %>
+    <%= form.collection_select :client_id, @clients, :id, :name,
+          { prompt: "Selecione um cliente" },
+          { class: "form-select form-select-lg rounded-3" } %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :service_id, "Serviço", class: "form-label fw-semibold" %>
+    <%= form.select :service_id,
+          options_for_select(
+            @services.map { |service| [service.name, service.id, { data: { price: service.price } }] },
+            appointment.service_id
+          ),
+          { prompt: "Selecione um serviço" },
+          { class: "form-select form-select-lg rounded-3", id: "appointment_service_id" } %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :scheduled_at, "Data e hora", class: "form-label fw-semibold" %>
+    <%= form.datetime_local_field :scheduled_at,
+          value: appointment.scheduled_at&.strftime("%Y-%m-%dT%H:%M"),
+          class: "form-control form-control-lg rounded-3" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :charged_amount, "Valor cobrado", class: "form-label fw-semibold" %>
+    <%= form.number_field :charged_amount,
+          step: 0.01,
+          class: "form-control form-control-lg rounded-3",
+          id: "appointment_charged_amount" %>
+    <div class="form-text">Preço sugerido pelo serviço. Pode ser alterado para este cliente.</div>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :status, "Status", class: "form-label fw-semibold" %>
+    <%= form.select :status,
+          Appointment.statuses.keys.map { |status| [status.humanize, status] },
+          {},
+          class: "form-select form-select-lg rounded-3" %>
+  </div>
+
+  <div class="mb-4">
+    <%= form.label :notes, "Observações", class: "form-label fw-semibold" %>
+    <%= form.text_area :notes, rows: 4, class: "form-control rounded-3" %>
+  </div>
+
+  <div class="d-grid">
+    <%= form.submit "Salvar Agendamento", class: "btn btn-primary btn-lg rounded-3" %>
+  </div>
+<% end %>
+
+<script>
+  document.addEventListener("turbo:load", function () {
+    const serviceSelect = document.getElementById("appointment_service_id");
+    const chargedAmountInput = document.getElementById("appointment_charged_amount");
+
+    if (!serviceSelect || !chargedAmountInput) return;
+
+    serviceSelect.addEventListener("change", function () {
+      const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+      const suggestedPrice = selectedOption.dataset.price;
+
+      if (suggestedPrice && chargedAmountInput.value.trim() === "") {
+        chargedAmountInput.value = suggestedPrice;
+      }
+    });
+  });
+</script>

@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  client: one
+  service: one
+  scheduled_at: 2026-03-26 20:27:39
+  status: 1
+  notes: MyText
+  charged_amount: 9.99
+
+two:
+  client: two
+  service: two
+  scheduled_at: 2026-03-26 20:27:39
+  status: 1
+  notes: MyText
+  charged_amount: 9.99
